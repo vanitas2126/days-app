@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, } from 'react'
 
 const Calculator = () => {
   const [display, setDisplay] = useState('0')

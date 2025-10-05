@@ -7,7 +7,7 @@ const Home = () => {
 
   useEffect(() => {
     setIsLoaded(true)
-    
+
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY })
     }
@@ -57,7 +57,7 @@ const Home = () => {
 
             {/* Subtitle */}
             <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed">
-            ASISTEN APLIKASI UNTUK KESEHARIAN KALIAN.
+              ASISTEN APLIKASI UNTUK KESEHARIAN KALIAN.
             </p>
 
             {/* CTA Buttons */}
@@ -70,7 +70,7 @@ const Home = () => {
                 Start Calculating
               </Link>
               <Link
-                to="/Todo"
+                to="/todo"
                 className="btn btn-primary btn-lg glass-hover interactive pulse-glow"
               >
                 <span className="mr-2">🚀</span>
@@ -108,7 +108,7 @@ const Home = () => {
               Kenapa harus memilih calculator kita?
             </h2>
             <p className="text-xl text-white/80 max-w-2xl mx-auto">
-            Temukan fitur-fitur yang membuat kalkulator kami menonjol dari yang lain
+              Temukan fitur-fitur yang membuat kalkulator kami menonjol dari yang lain
             </p>
           </div>
 
@@ -139,7 +139,7 @@ const Home = () => {
               <div className="text-white/80">Accuracy Rate</div>
             </div>
             <div className="card-modern p-8 interactive">
-              <div className="text-4xl font-bold gradient-text-green-blue mb-2">&lt;1ms</div>
+              <div className="text-4xl font-bold gradient-text-green-blue mb-2">{'<'}1ms</div>
               <div className="text-white/80">Response Time</div>
             </div>
             <div className="card-modern p-8 interactive">
@@ -158,7 +158,7 @@ const Home = () => {
               Bersiap untuk Progress lebih bagus?
             </h2>
             <p className="text-xl text-white/80 mb-8">
-            Bergabunglah dengan ribuan pengguna yang telah menemukan kekuatan perhitungan modern
+              Bergabunglah dengan ribuan pengguna yang telah menemukan kekuatan perhitungan modern
             </p>
             <Link 
               to="/calculator" 
@@ -179,22 +179,31 @@ const Home = () => {
           style={{
             left: mousePosition.x - 192,
             top: mousePosition.y - 192,
+            position: 'absolute'
           }}
         ></div>
 
         {/* Floating particles */}
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="floating-particle"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 3}s`,
-              animationDuration: `${2 + Math.random() * 3}s`
-            }}
-          ></div>
-        ))}
+        {[...Array(20)].map((_, i) => {
+          // To avoid React hydration mismatch, generate random values once per render
+          const left = Math.random() * 100
+          const top = Math.random() * 100
+          const animationDelay = Math.random() * 3
+          const animationDuration = 2 + Math.random() * 3
+          return (
+            <div
+              key={i}
+              className="floating-particle"
+              style={{
+                left: `${left}%`,
+                top: `${top}%`,
+                animationDelay: `${animationDelay}s`,
+                animationDuration: `${animationDuration}s`,
+                position: 'absolute'
+              }}
+            ></div>
+          )
+        })}
       </div>
     </div>
   )
